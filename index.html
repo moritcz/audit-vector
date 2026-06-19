@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Audit Vector — Независимый аудит и инвентаризация</title>
-<meta name="description" content="ТОО «Audit Vector» — независимая инвентаризация имущества, проверка ТМЗ и аудит финансовой отчётности на крупных промышленных объектах в Казахстане." />
+<title>Audit Vector — Независимый аудит, бухгалтерия и налоги в Казахстане</title>
+<meta name="description" content="ТОО «Аудиторская компания «Audit Vector» — независимый аудит финансовой отчётности, налоговый аудит, бухгалтерское сопровождение, восстановление учёта и консультации. Лицензированная аудиторская компания в Казахстане." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* ============ TOKENS ============ */
+/* ================= TOKENS ================= */
 :root {
-  --ink:       #0A1628;
+  --ink:       #070E1A;
+  --ink-1:     #0A1628;
   --ink-2:     #1B2A3E;
   --ink-3:     #4A5A70;
   --ink-4:     #8595AB;
@@ -20,971 +21,1056 @@
   --bg:        #FFFFFF;
   --surface:   #F6F7F9;
   --surface-2: #ECEFF3;
-  --brand:     oklch(0.45 0.16 258);
-  --brand-2:   oklch(0.55 0.18 255);
+  --brand:     oklch(0.48 0.16 258);
+  --brand-2:   oklch(0.62 0.17 255);
   --brand-soft:oklch(0.96 0.02 258);
-  --radius:    4px;
-  --radius-lg: 10px;
+  --gold:      oklch(0.80 0.13 85);
+  --gold-2:    oklch(0.86 0.12 90);
+  --radius:    6px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+  --maxw:      1320px;
 }
 
-/* ============ RESET ============ */
+/* ================= RESET ================= */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ink);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
+  font-size: 16px; line-height: 1.5; color: var(--ink-1);
+  background: var(--bg); -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
-button { cursor: pointer; font-family: inherit; }
-img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--gold); color: var(--ink); }
 
-.mono {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-feature-settings: "ss01";
-  letter-spacing: 0.02em;
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: "ss01"; letter-spacing: 0.02em; }
+.serif { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; }
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: 40px; }
+
+/* ================= REVEAL ================= */
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+[data-reveal].in { opacity: 1; transform: none; }
+[data-reveal][data-delay="1"] { transition-delay: 0.08s; }
+[data-reveal][data-delay="2"] { transition-delay: 0.16s; }
+[data-reveal][data-delay="3"] { transition-delay: 0.24s; }
+[data-reveal][data-delay="4"] { transition-delay: 0.32s; }
+[data-reveal][data-delay="5"] { transition-delay: 0.40s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; }
+  html { scroll-behavior: auto; }
 }
 
-/* ============ SHARED COMPONENTS ============ */
+/* ================= SHARED ================= */
 .eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--brand);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.16em; color: var(--brand);
+  display: inline-flex; align-items: center; gap: 12px;
 }
-.eyebrow::before {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--brand);
-  flex-shrink: 0;
-}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+.eyebrow.on-dark { color: var(--gold); }
 
-.btn-primary {
-  display: inline-block;
-  background: var(--ink);
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 10px 18px;
-  border-radius: var(--radius);
-  border: none;
-  line-height: 1;
-  transition: opacity 0.15s;
-  text-align: center;
+.btn {
+  --btn-bg: var(--ink-1); --btn-fg: #fff; --btn-bd: var(--ink-1);
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--btn-bg); color: var(--btn-fg);
+  border: 1px solid var(--btn-bd);
+  font-size: 15px; font-weight: 500; line-height: 1;
+  padding: 16px 26px; border-radius: 999px;
+  transition: transform 0.3s var(--ease), background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
 }
-.btn-primary:hover { opacity: 0.85; }
+.btn .arr { transition: transform 0.35s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -14px rgba(7,14,26,0.55); }
+.btn:hover .arr { transform: translateX(4px); }
+.btn-gold { --btn-bg: var(--gold); --btn-fg: var(--ink); --btn-bd: var(--gold); }
+.btn-ghost { --btn-bg: transparent; --btn-fg: var(--ink-1); --btn-bd: var(--line); }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.btn-ghost.on-dark { --btn-fg: #fff; --btn-bd: rgba(255,255,255,0.25); }
+.btn-ghost.on-dark:hover { --btn-bd: rgba(255,255,255,0.6); background: rgba(255,255,255,0.04); }
 
-.btn-ghost {
-  display: inline-block;
-  background: transparent;
-  color: var(--ink);
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  padding: 10px 18px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  line-height: 1;
-  transition: border-color 0.15s;
-  text-align: center;
-}
-.btn-ghost:hover { border-color: var(--ink-3); }
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  color: var(--ink);
-}
+.logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--ink-1); }
 .logo .mark {
-  width: 28px;
-  height: 28px;
-  background: var(--ink);
-  border-radius: 4px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: -0.04em;
-  position: relative;
-  flex-shrink: 0;
+  width: 30px; height: 30px; background: var(--ink-1); border-radius: 7px;
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px;
+  letter-spacing: -0.04em; position: relative; flex-shrink: 0; overflow: hidden;
 }
 .logo .mark::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--brand-2);
-  border-top: 2px solid var(--brand-2);
+  content: ""; position: absolute; width: 9px; height: 9px;
+  border-right: 2px solid var(--gold); border-top: 2px solid var(--gold);
   transform: rotate(45deg) translate(2px, -2px);
 }
+.logo.on-dark { color: #fff; }
+.logo.on-dark .mark { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); }
 
-/* ============ HEADER ============ */
+/* ================= HEADER ================= */
 .site-header {
-  height: 72px;
-  border-bottom: 1px solid var(--line);
-  padding: 0 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s, height 0.4s;
+  height: 84px; border-bottom: 1px solid transparent;
 }
-.site-nav {
-  display: flex;
-  gap: 32px;
-  font-size: 14px;
-  color: var(--ink-2);
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+.site-header.scrolled {
+  height: 68px; background: rgba(255,255,255,0.82);
+  backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom-color: var(--line);
 }
+/* header sits on dark hero initially */
+.site-header:not(.scrolled) .logo { color: #fff; }
+.site-header:not(.scrolled) .logo .mark { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); }
+.site-header:not(.scrolled) .site-nav a { color: rgba(255,255,255,0.78); }
+.site-header:not(.scrolled) .site-nav a:hover { color: #fff; }
+.site-header:not(.scrolled) .header-phone { color: rgba(255,255,255,0.7); }
+.site-header:not(.scrolled) .btn-ghost { --btn-fg:#fff; --btn-bd: rgba(255,255,255,0.28); }
+.site-header:not(.scrolled) .mobile-burger { border-color: rgba(255,255,255,0.28); }
+.site-header:not(.scrolled) .mobile-burger span { background: #fff; }
+
+.site-nav { display: flex; gap: 34px; font-size: 14px; }
+.site-nav a { color: var(--ink-2); position: relative; padding: 4px 0; transition: color 0.25s; }
+.site-nav a::after { content:""; position:absolute; left:0; bottom:-2px; height:1px; width:0; background: var(--gold); transition: width 0.3s var(--ease); }
 .site-nav a:hover { color: var(--brand); }
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.header-phone {
-  font-size: 14px;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-  font-family: 'JetBrains Mono', monospace;
-}
-.mobile-burger {
-  display: none;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--bg);
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-.mobile-burger span { display: block; width: 16px; height: 1.5px; background: var(--ink); }
+.site-nav a:hover::after { width: 100%; }
+.header-right { display: flex; align-items: center; gap: 18px; }
+.header-phone { font-family:'JetBrains Mono',monospace; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.header-cta { padding: 11px 20px; font-size: 14px; }
+.mobile-burger { display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.mobile-burger span { display: block; width: 17px; height: 1.6px; background: var(--ink-1); transition: 0.3s; }
 
-/* ============ HERO ============ */
+/* ================= HERO ================= */
 .hero {
-  padding: 80px 64px 96px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 460px;
-  gap: 80px;
-  border-bottom: 1px solid var(--line);
+  position: relative; min-height: 100svh; background: var(--ink);
+  color: #fff; display: flex; align-items: center; overflow: hidden;
+  padding: 120px 0 80px;
 }
-.hero-eyebrow { margin-bottom: 24px; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; will-change: transform; }
+.hero-bg .b1 { width: 640px; height: 640px; top: -200px; right: -120px; background: radial-gradient(circle at 30% 30%, oklch(0.55 0.18 255 / 0.9), transparent 70%); animation: float1 18s ease-in-out infinite; }
+.hero-bg .b2 { width: 520px; height: 520px; bottom: -180px; left: -100px; background: radial-gradient(circle at 50% 50%, oklch(0.45 0.16 258 / 0.85), transparent 70%); animation: float2 22s ease-in-out infinite; }
+.hero-bg .b3 { width: 420px; height: 420px; top: 30%; left: 40%; background: radial-gradient(circle at 50% 50%, oklch(0.80 0.13 85 / 0.30), transparent 70%); animation: float1 26s ease-in-out infinite reverse; }
+@keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,40px)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px,-30px)} }
+.hero-grid {
+  position: absolute; inset: 0; z-index: 1; opacity: 0.5;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 100%);
+}
+.hero-spot {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx,50%) var(--my,30%), rgba(180,200,255,0.10), transparent 70%);
+  transition: background 0.2s;
+}
+.hero-vignette { position:absolute; inset:0; z-index:2; background: linear-gradient(180deg, rgba(7,14,26,0.4) 0%, transparent 25%, transparent 60%, rgba(7,14,26,0.85) 100%); }
+.hero .wrap { position: relative; z-index: 3; width: 100%; }
+
+.hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.hero-tags span {
+  font-family:'JetBrains Mono',monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.78); border: 1px solid rgba(255,255,255,0.18);
+  padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(4px);
+}
 .hero h1 {
-  font-size: 68px;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  margin-bottom: 28px;
-  text-wrap: balance;
+  font-size: clamp(40px, 6.4vw, 86px); line-height: 1.02; letter-spacing: -0.035em;
+  font-weight: 600; max-width: 16ch; margin-bottom: 30px; text-wrap: balance;
 }
-.hero h1 em { font-style: normal; color: var(--brand); }
-.hero .lead {
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--ink-3);
-  max-width: 580px;
-  margin-bottom: 40px;
-}
-.hero-ctas { display: flex; gap: 12px; }
-.hero-ctas .btn-primary,
-.hero-ctas .btn-ghost { padding: 14px 24px; font-size: 15px; }
+.hero h1 .serif { color: var(--gold-2); letter-spacing: -0.01em; }
+.hero .lead { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; color: rgba(255,255,255,0.72); max-width: 60ch; margin-bottom: 40px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
 
-/* License card */
-.lic-card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  background: var(--surface);
-  align-self: start;
-}
-.lic-card .lbl {
-  font-size: 11px;
-  color: var(--ink-4);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: 12px;
-}
-.lic-card .num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 22px;
-  font-weight: 500;
-}
-.lic-rows {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.lic-rows .k { font-size: 11px; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-.lic-rows .v { font-size: 14px; color: var(--ink); font-weight: 500; }
-
-/* Stats strip — sits BELOW the hero */
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-bottom: 1px solid var(--line);
-}
-.stat {
-  padding: 48px 64px 48px 0;
-  border-right: 1px solid var(--line);
-  margin-left: 64px;
-}
-.stat:last-child { border-right: none; }
-.stat .n { font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
-.stat .n .unit { font-size: 24px; color: var(--ink-3); margin-left: 4px; }
-.stat .lbl { margin-top: 12px; font-size: 14px; color: var(--ink-3); max-width: 220px; line-height: 1.45; }
-
-/* ============ SECTION BASE ============ */
-.section {
-  padding: 120px 64px;
-  border-bottom: 1px solid var(--line);
-}
-.section-head {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 80px;
-  margin-bottom: 64px;
-}
-.section-head .eyebrow { margin-bottom: 16px; }
-.section-head h2 {
-  font-size: 40px;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  font-weight: 600;
-  overflow-wrap: break-word;
-}
-.section-head .desc {
-  font-size: 17px;
-  color: var(--ink-3);
-  line-height: 1.55;
-  padding-top: 8px;
-}
-
-/* ============ SERVICES ============ */
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-.service-card {
-  padding: 32px 28px 28px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  min-height: 280px;
-}
-.service-card .num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--ink-4);
-  letter-spacing: 0.05em;
-}
-.service-card .service-body { flex: 1; display: flex; flex-direction: column; }
-.service-card h3 {
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  margin: 56px 0 14px;
-  line-height: 1.2;
-}
-.service-card p { font-size: 14px; color: var(--ink-3); line-height: 1.55; flex: 1; }
-.service-card .more {
-  margin-top: 20px;
-  font-size: 13px;
-  color: var(--brand);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* ============ CASES ============ */
-.cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.case-card {
-  background: var(--ink);
-  color: #fff;
-  border-radius: var(--radius-lg);
-  padding: 40px 36px;
-  display: flex;
-  flex-direction: column;
-  min-height: 380px;
-}
-.case-card.light { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-.case-card .tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
-  border: 1px solid rgba(255,255,255,0.18);
-  padding: 5px 10px;
-  border-radius: 999px;
-  align-self: flex-start;
-}
-.case-card.light .tag { color: var(--ink-4); border-color: var(--line); }
-.case-card h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin: 28px 0 6px; line-height: 1.15; }
-.case-card .sub { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 28px; }
-.case-card.light .sub { color: var(--ink-3); }
-.case-card li {
-  font-size: 14px; line-height: 1.5; padding: 12px 0;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  display: grid; grid-template-columns: 22px 1fr; gap: 8px;
-}
-.case-card.light li { border-top-color: var(--line); }
-.case-card li::before { content: "→"; color: var(--brand-2); font-size: 14px; }
-.case-card.light li::before { color: var(--brand); }
-.case-card .meta {
-  margin-top: auto; padding-top: 28px;
-  display: flex; align-items: baseline; gap: 24px;
-  font-family: 'JetBrains Mono', monospace; font-size: 12px;
+.hero-scroll {
+  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-family:'JetBrains Mono',monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
   color: rgba(255,255,255,0.5);
 }
-.case-card.light .meta { color: var(--ink-4); }
-.case-card .meta .big {
-  font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 500;
-  color: #fff; letter-spacing: -0.02em;
-}
-.case-card.light .meta .big { color: var(--ink); }
+.hero-scroll .bar { width: 1px; height: 44px; background: linear-gradient(rgba(255,255,255,0.5), transparent); position: relative; overflow: hidden; }
+.hero-scroll .bar::after { content:""; position:absolute; top:-50%; left:0; width:100%; height:50%; background:#fff; animation: scrolldot 2s ease-in-out infinite; }
+@keyframes scrolldot { 0%{top:-50%} 100%{top:120%} }
 
-/* ============ COMPETENCIES ============ */
-.comp-section { background: var(--surface); }
-.comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-.comp-item { padding: 36px 48px 36px 0; border-bottom: 1px solid var(--line); }
-.comp-item:nth-child(3n) { padding-right: 0; }
-.comp-item .ico {
-  width: 36px; height: 36px; border: 1px solid var(--ink); border-radius: 4px;
-  display: grid; place-items: center; margin-bottom: 20px;
-  font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500;
-}
-.comp-item h4 { font-size: 18px; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.01em; }
-.comp-item p { font-size: 14px; color: var(--ink-3); line-height: 1.55; }
+/* marquee of credentials */
+.cred-strip { background: var(--ink-1); color: #fff; border-top: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+.cred-track { display: flex; gap: 60px; padding: 18px 0; white-space: nowrap; width: max-content; animation: marquee 32s linear infinite; }
+.cred-strip:hover .cred-track { animation-play-state: paused; }
+.cred-track span { font-family:'JetBrains Mono',monospace; font-size: 13px; letter-spacing: 0.06em; color: rgba(255,255,255,0.55); display: inline-flex; align-items: center; gap: 60px; }
+.cred-track span::after { content:"◆"; color: var(--gold); font-size: 8px; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-/* ============ CLIENTS ============ */
-.clients-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-}
-.client-cell {
-  padding: 32px 28px;
-  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  min-height: 140px; display: flex; flex-direction: column; justify-content: space-between;
-}
-.client-cell .name { font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--ink); }
-.client-cell .ind {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 12px;
-}
+/* ================= ADVANTAGES (under hero) ================= */
+.adv { background: var(--bg); padding: 96px 0; }
+.adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.adv-item { padding: 40px 32px 40px 0; border-bottom: 1px solid var(--line); position: relative; }
+.adv-item:not(:last-child) { border-right: 1px solid var(--line); padding-left: 32px; }
+.adv-item:first-child { padding-left: 0; }
+.adv-num { font-family:'JetBrains Mono',monospace; font-size: 12px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 28px; display: block; }
+.adv-item h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; line-height: 1.25; }
+.adv-item p { font-size: 14px; color: var(--ink-3); line-height: 1.6; }
 
-/* ============ PRINCIPLES ============ */
-.princ-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-.princ-item .num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brand); letter-spacing: 0.1em; }
-.princ-item h4 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; margin: 48px 0 12px; line-height: 1.15; }
-.princ-item p { font-size: 14px; color: var(--ink-3); line-height: 1.55; }
-
-/* ============ CTA ============ */
-.cta-section { background: var(--ink); color: #fff; padding: 96px 64px; }
-.cta-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 80px; align-items: end; }
-.cta-section .eyebrow { color: var(--brand-2); }
-.cta-section .eyebrow::before { background: var(--brand-2); }
-.cta-inner h2 {
-  font-size: 52px; line-height: 1.06; letter-spacing: -0.03em;
-  font-weight: 500; margin-top: 24px; overflow-wrap: break-word;
+/* ================= SECTION HEAD ================= */
+.section { padding: 130px 0; position: relative; }
+.section.dark { background: var(--ink); color: #fff; }
+.section.tint { background: var(--surface); }
+.section-head { max-width: 880px; margin-bottom: 72px; }
+.section-head .eyebrow { margin-bottom: 22px; }
+.section-head h2 {
+  font-size: clamp(32px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -0.03em;
+  font-weight: 600; text-wrap: balance;
 }
-.cta-inner h2 em { font-style: normal; color: var(--brand-2); }
-.cta-form {
-  background: rgba(255,255,255,0.04);
+.section-head h2 .serif { color: var(--brand); }
+.section.dark .section-head h2 .serif { color: var(--gold-2); }
+.section-head .lede { font-size: clamp(16px,1.4vw,19px); color: var(--ink-3); line-height: 1.6; margin-top: 24px; max-width: 70ch; }
+.section.dark .section-head .lede { color: rgba(255,255,255,0.7); }
+.section-head.center { margin-inline: auto; text-align: center; }
+.section-head.center .eyebrow { justify-content: center; }
+
+/* ================= ABOUT ================= */
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; }
+.about-copy p { font-size: 17px; color: var(--ink-3); line-height: 1.65; margin-bottom: 20px; }
+.about-copy p:last-child { margin-bottom: 0; }
+.about-copy strong { color: var(--ink-1); font-weight: 600; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.about-stat { background: var(--bg); padding: 34px 28px; }
+.about-stat .n { font-size: 46px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; font-feature-settings:"tnum"; }
+.about-stat .n .unit { font-size: 20px; color: var(--brand); margin-left: 3px; }
+.about-stat .lbl { margin-top: 12px; font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+
+/* ================= POSITIONING (immersive statement) ================= */
+.statement { background: var(--ink); color: #fff; padding: 150px 0; position: relative; overflow: hidden; }
+.statement::before { content:""; position:absolute; inset:0; background: radial-gradient(700px circle at 80% 20%, oklch(0.55 0.18 255 / 0.25), transparent 60%); }
+.statement .wrap { position: relative; z-index: 1; }
+.statement .eyebrow { margin-bottom: 36px; }
+.statement h2 {
+  font-size: clamp(30px, 4.6vw, 64px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 600;
+  max-width: 18ch; text-wrap: balance;
+}
+.statement h2 .serif { color: var(--gold-2); }
+.statement p { font-size: clamp(16px,1.4vw,19px); line-height: 1.65; color: rgba(255,255,255,0.72); max-width: 62ch; margin-top: 36px; }
+
+/* ================= SERVICES (index list) ================= */
+.svc-list { border-top: 1px solid var(--line); }
+.svc {
+  display: grid; grid-template-columns: 90px 1.1fr 1.4fr auto; gap: 32px; align-items: center;
+  padding: 34px 24px; border-bottom: 1px solid var(--line);
+  position: relative; transition: background 0.4s var(--ease), padding 0.4s var(--ease);
+}
+.svc::before { content:""; position:absolute; left:0; top:0; bottom:0; width:0; background: var(--gold); transition: width 0.35s var(--ease); }
+.svc:hover { background: var(--surface); padding-left: 36px; }
+.svc:hover::before { width: 3px; }
+.svc .svc-num { font-family:'JetBrains Mono',monospace; font-size: 14px; color: var(--ink-4); transition: color 0.3s; }
+.svc:hover .svc-num { color: var(--brand); }
+.svc h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+.svc p { font-size: 14.5px; color: var(--ink-3); line-height: 1.6; }
+.svc .svc-arr {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; color: var(--ink-3); flex-shrink: 0;
+  transition: 0.35s var(--ease);
+}
+.svc:hover .svc-arr { background: var(--ink-1); color: #fff; border-color: var(--ink-1); transform: rotate(-45deg); }
+
+/* ================= METHODOLOGY ================= */
+.method-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; margin-bottom: 80px; }
+.method-intro .copy p { font-size: 17px; color: var(--ink-3); line-height: 1.65; margin-bottom: 18px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; }
+.step { padding: 40px 32px 44px 0; border-top: 2px solid var(--ink-1); position: relative; }
+.step:not(:last-child) { padding-right: 40px; }
+.step::after { content:""; position:absolute; top:-6px; left:0; width:10px; height:10px; border-radius:50%; background: var(--gold); }
+.step .s-num { font-family:'JetBrains Mono',monospace; font-size: 13px; color: var(--brand); letter-spacing: 0.08em; margin-bottom: 22px; display:block; }
+.step h4 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; }
+.step p { font-size: 14px; color: var(--ink-3); line-height: 1.6; }
+
+/* ================= CONFIDENTIALITY (split dark) ================= */
+.conf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.conf-copy h2 { font-size: clamp(28px,3.6vw,46px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 600; margin-bottom: 28px; text-wrap: balance; }
+.conf-copy h2 .serif { color: var(--gold-2); }
+.conf-copy p { font-size: 16.5px; line-height: 1.65; color: rgba(255,255,255,0.72); margin-bottom: 18px; }
+.conf-visual {
+  aspect-ratio: 1/1; border-radius: var(--radius-xl); position: relative; overflow: hidden;
   border: 1px solid rgba(255,255,255,0.12);
-  border-radius: var(--radius-lg); padding: 28px;
+  background:
+    radial-gradient(500px circle at 30% 20%, oklch(0.55 0.18 255 / 0.45), transparent 60%),
+    radial-gradient(400px circle at 80% 90%, oklch(0.80 0.13 85 / 0.30), transparent 60%),
+    var(--ink-1);
+  display: grid; place-items: center;
 }
-.cta-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.cta-form input, .cta-form textarea {
-  width: 100%; background: transparent;
-  border: 1px solid rgba(255,255,255,0.18);
-  color: #fff; font-family: 'Inter', sans-serif; font-size: 14px;
-  padding: 14px; border-radius: var(--radius); outline: none; transition: border-color 0.15s;
+.conf-visual .seal {
+  width: 200px; height: 200px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  border: 1px solid rgba(255,255,255,0.25); position: relative;
+  font-family:'JetBrains Mono',monospace; font-size: 12px; letter-spacing: 0.15em; color: #fff;
 }
-.cta-form input:focus, .cta-form textarea:focus { border-color: rgba(255,255,255,0.4); }
-.cta-form input::placeholder, .cta-form textarea::placeholder { color: rgba(255,255,255,0.45); }
-.cta-form textarea { resize: none; height: 92px; margin-bottom: 16px; display: block; }
-.cta-form button {
-  width: 100%; background: #fff; color: var(--ink);
-  font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 500;
-  padding: 14px; border-radius: var(--radius); border: none; transition: opacity 0.15s;
-}
-.cta-form button:hover { opacity: 0.9; }
+.conf-visual .seal::before, .conf-visual .seal::after { content:""; position:absolute; inset:-22px; border-radius:50%; border:1px solid rgba(255,255,255,0.12); }
+.conf-visual .seal::after { inset:-44px; border-color: rgba(255,255,255,0.06); }
+.conf-visual .seal b { display:block; font-family:'Inter'; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+.conf-visual .seal .gold { color: var(--gold-2); }
 
-/* ============ FOOTER ============ */
-.site-footer { padding: 56px 64px 40px; background: var(--bg); }
-.footer-top {
-  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--line);
+/* ================= LICENSE CARDS ================= */
+.lic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.lic-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  padding: 32px 28px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.35s;
 }
-.footer-col h5 {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--ink-4); font-weight: 500; margin-bottom: 16px;
-}
-.footer-col p, .footer-col a, .footer-col span {
-  display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 8px;
-}
-.footer-col a:hover { color: var(--brand); }
-.footer-col .tagline { margin-top: 16px; color: var(--ink-3); font-size: 13px; max-width: 320px; line-height: 1.5; }
-.footer-bot {
-  padding-top: 28px; display: flex; justify-content: space-between;
-  font-size: 12px; color: var(--ink-4); font-family: 'JetBrains Mono', monospace;
-}
+.lic-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -28px rgba(7,14,26,0.4); border-color: var(--ink-4); }
+.lic-card .lbl { font-family:'JetBrains Mono',monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-4); }
+.lic-card .val { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.lic-card .val .big { font-family:'JetBrains Mono',monospace; font-size: 24px; display:block; margin-bottom: 6px; }
+.lic-card .sub { font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.5; }
 
-/* ============ NAV DRAWER ============ */
-.nav-drawer { display: none; position: fixed; inset: 0; z-index: 200; }
-.nav-drawer.open { display: block; }
-.nav-drawer-backdrop { position: absolute; inset: 0; background: rgba(10,22,40,0.5); }
+/* ================= TEAM ================= */
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.team-copy p { font-size: 17px; color: var(--ink-3); line-height: 1.65; margin-bottom: 18px; }
+.creds { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.creds .badge {
+  font-family:'JetBrains Mono',monospace; font-size: 14px; letter-spacing: 0.04em;
+  padding: 12px 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-1);
+  transition: 0.3s var(--ease);
+}
+.creds .badge:hover { background: var(--ink-1); color: #fff; border-color: var(--ink-1); transform: translateY(-3px); }
+.team-card {
+  background: var(--ink-1); color: #fff; border-radius: var(--radius-xl); padding: 48px;
+  position: relative; overflow: hidden;
+}
+.team-card::before { content:""; position:absolute; inset:0; background: radial-gradient(400px circle at 80% 0%, oklch(0.55 0.18 255 / 0.35), transparent 60%); }
+.team-card .q { position: relative; z-index:1; font-family:'Fraunces',serif; font-style: italic; font-size: clamp(22px,2.4vw,30px); line-height: 1.35; letter-spacing: -0.01em; }
+.team-card .who { position: relative; z-index:1; margin-top: 32px; font-family:'JetBrains Mono',monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-2); }
+
+/* ================= EXPERIENCE / CLIENTS ================= */
+.clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.client-cell {
+  padding: 38px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  min-height: 160px; display: flex; flex-direction: column; justify-content: space-between;
+  transition: background 0.35s; position: relative;
+}
+.client-cell:hover { background: var(--surface); }
+.client-cell .name { font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.client-cell .ind { font-family:'JetBrains Mono',monospace; font-size: 11px; color: var(--ink-4); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 16px; }
+.exp-note { margin-top: 32px; font-size: 14px; color: var(--ink-4); font-style: italic; max-width: 70ch; }
+
+/* ================= FOR WHOM ================= */
+.for-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
+.for-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
+.for-list li {
+  font-size: 15.5px; color: var(--ink-1); padding: 20px 16px 20px 0; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px; transition: 0.3s;
+}
+.for-list li:hover { color: var(--brand); padding-left: 8px; }
+.for-list li .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+/* ================= WHAT CLIENT GETS ================= */
+.gets-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.gets-card {
+  border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 36px 28px;
+  background: rgba(255,255,255,0.03); min-height: 230px; display: flex; flex-direction: column;
+  transition: transform 0.35s var(--ease), background 0.35s, border-color 0.35s;
+}
+.gets-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.28); }
+.gets-card .ico { width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); display: grid; place-items: center; margin-bottom: 28px; color: var(--gold-2); }
+.gets-card h4 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; }
+.gets-card p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+/* ================= CTA ================= */
+.cta { background: var(--ink); color: #fff; padding: 140px 0; position: relative; overflow: hidden; }
+.cta::before { content:""; position:absolute; inset:0; background: radial-gradient(600px circle at 20% 30%, oklch(0.55 0.18 255 / 0.3), transparent 60%), radial-gradient(500px circle at 90% 80%, oklch(0.80 0.13 85 / 0.18), transparent 60%); }
+.cta .wrap { position: relative; z-index: 1; }
+.cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.cta-inner h2 { font-size: clamp(32px,4.2vw,56px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+.cta-inner h2 .serif { color: var(--gold-2); }
+.cta-inner .lede { font-size: 17px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-top: 24px; max-width: 46ch; }
+.cta-contacts { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.cta-contacts a { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; color: rgba(255,255,255,0.85); transition: color 0.25s; }
+.cta-contacts a:hover { color: var(--gold-2); }
+.cta-contacts a .mono { color: rgba(255,255,255,0.5); font-size: 12px; }
+.cta-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-xl); padding: 36px; }
+.cta-form .field { margin-bottom: 14px; }
+.cta-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cta-form label { display: block; font-family:'JetBrains Mono',monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.cta-form input, .cta-form textarea, .cta-form select {
+  width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.16);
+  color: #fff; font-family: inherit; font-size: 15px; padding: 14px 16px; border-radius: 10px;
+  outline: none; transition: border-color 0.25s, background 0.25s;
+}
+.cta-form input:focus, .cta-form textarea:focus, .cta-form select:focus { border-color: var(--gold); background: rgba(255,255,255,0.06); }
+.cta-form input::placeholder, .cta-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+.cta-form select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-opacity='0.5' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.cta-form select option { color: var(--ink-1); }
+.cta-form textarea { resize: none; height: 96px; }
+.cta-form button { width: 100%; margin-top: 8px; justify-content: center; }
+
+/* ================= FOOTER ================= */
+.site-footer { background: var(--ink); color: #fff; padding: 80px 0 40px; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-col h5 { font-family:'JetBrains Mono',monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-4); margin-bottom: 18px; }
+.footer-col p, .footer-col a, .footer-col span { display: block; font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 10px; transition: color 0.25s; }
+.footer-col a:hover { color: var(--gold-2); }
+.footer-col .tagline { margin-top: 18px; color: rgba(255,255,255,0.55); font-size: 13.5px; max-width: 340px; line-height: 1.6; }
+.footer-bot { padding-top: 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family:'JetBrains Mono',monospace; font-size: 12px; color: var(--ink-4); }
+
+/* ================= NAV DRAWER ================= */
+.nav-drawer { position: fixed; inset: 0; z-index: 200; visibility: hidden; }
+.nav-drawer.open { visibility: visible; }
+.nav-drawer-backdrop { position: absolute; inset: 0; background: rgba(7,14,26,0.6); opacity: 0; transition: opacity 0.4s; backdrop-filter: blur(2px); }
+.nav-drawer.open .nav-drawer-backdrop { opacity: 1; }
 .nav-drawer-panel {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 280px;
-  background: var(--bg); padding: 24px 20px;
-  display: flex; flex-direction: column; gap: 0;
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 360px);
+  background: var(--ink-1); color:#fff; padding: 28px 28px 40px; display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform 0.45s var(--ease);
 }
-.nav-drawer-close {
-  align-self: flex-end; width: 36px; height: 36px; border-radius: var(--radius);
-  border: 1px solid var(--line); background: var(--bg);
-  font-size: 18px; color: var(--ink); display: grid; place-items: center; margin-bottom: 16px;
+.nav-drawer.open .nav-drawer-panel { transform: none; }
+.nav-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.nav-drawer-close { width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); color:#fff; font-size: 20px; display: grid; place-items: center; }
+.nav-drawer-panel nav a { font-size: 20px; font-weight: 500; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+.nav-drawer-panel nav a .mono { font-size: 12px; color: var(--gold-2); }
+.nav-drawer-foot { margin-top: auto; padding-top: 24px; }
+.nav-drawer-foot a { display:block; color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 8px; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1100px) {
+  .svc { grid-template-columns: 70px 1fr; row-gap: 14px; }
+  .svc p { grid-column: 1 / -1; }
+  .svc .svc-arr { display: none; }
 }
-.nav-drawer-panel a {
-  font-size: 18px; font-weight: 500; color: var(--ink);
-  padding: 14px 0; border-bottom: 1px solid var(--line-2);
-}
-.nav-drawer-panel a:last-of-type { border-bottom: none; }
-.nav-drawer-panel a:hover { color: var(--brand); }
-
-/* ============ TABLET ============ */
-@media (max-width: 1024px) {
-  .site-header { padding: 0 32px; }
-  .site-nav { gap: 20px; }
-
-  .hero { padding: 60px 32px 72px; gap: 48px; }
-  .hero h1 { font-size: 52px; }
-
-  .hero-stats .stat { margin-left: 32px; padding: 40px 32px 40px 0; }
-
-  .section { padding: 80px 32px; }
-  .section-head { grid-template-columns: 220px minmax(0,1fr); gap: 48px; }
-
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .princ-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-top { grid-template-columns: 1fr 1fr; }
-  .site-footer { padding: 40px 32px; }
-  .cta-section { padding: 72px 32px; }
-}
-
-/* ============ MOBILE ============ */
-@media (max-width: 768px) {
-  /* Header */
-  .site-header { height: 56px; padding: 0 20px; }
+@media (max-width: 980px) {
+  .wrap { padding-inline: 28px; }
   .site-nav, .header-phone, .header-cta { display: none; }
   .mobile-burger { display: flex; }
+  .about-grid, .method-intro, .conf-grid, .team-grid, .for-grid, .cta-inner { grid-template-columns: 1fr; gap: 48px; }
+  .adv-grid { grid-template-columns: 1fr 1fr; }
+  .adv-item, .adv-item:not(:last-child) { border-right: none; padding-left: 0; }
+  .adv-item:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 28px; }
+  .adv-item:nth-child(even) { padding-left: 28px; }
+  .lic-grid, .gets-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step { padding-right: 24px !important; }
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  .conf-visual { max-width: 420px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-inline: 20px; }
+  .section { padding: 72px 0; }
+  .statement, .cta { padding: 80px 0; }
+  .adv { padding: 56px 0; }
+  .adv-grid { grid-template-columns: 1fr; }
+  .adv-item, .adv-item:nth-child(odd), .adv-item:nth-child(even) { border-right: none; padding: 26px 0; }
+  .adv-num { margin-bottom: 14px; }
+  .lic-grid, .gets-grid, .steps, .clients-grid, .for-list { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  .cta-form { padding: 22px; }
+  .cta-form .row { grid-template-columns: 1fr; }
+  .svc { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+  .svc:hover { padding-left: 0; background: transparent; }
+  .svc-num { order: -1; }
+  .team-card { padding: 28px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .conf-visual .seal { width: 160px; height: 160px; }
 
-  /* Hero — single column */
-  .hero {
-    padding: 32px 20px 40px;
-    grid-template-columns: 1fr;
-    gap: 0;
-    border-bottom: none;
-  }
-  .hero h1 { font-size: 34px; line-height: 1.08; letter-spacing: -0.025em; margin: 16px 0; }
-  .hero .lead { font-size: 15px; margin-bottom: 24px; }
-  .hero-ctas { display: grid; gap: 8px; }
-  .hero-ctas .btn-primary,
-  .hero-ctas .btn-ghost { padding: 14px 18px; font-size: 15px; width: 100%; }
-
-  /* License card */
-  .lic-card { margin-top: 28px; padding: 20px; }
-  .lic-card .num { font-size: 18px; }
-  .lic-card .lbl { font-size: 10px; }
-  .lic-rows { gap: 16px; margin-top: 16px; padding-top: 16px; }
-  .lic-rows .k { font-size: 10px; }
-  .lic-rows .v { font-size: 13px; }
-
-  /* Stats strip — edge-to-edge 2×2 grid */
-  .hero-stats {
-    grid-template-columns: 1fr 1fr;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  .stat {
-    margin-left: 0;
-    padding: 24px 20px;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .stat:nth-child(odd) { border-right: 1px solid var(--line); }
-  .stat:nth-last-child(-n+2) { border-bottom: none; }
-  .stat .n { font-size: 36px; }
-  .stat .n .unit { font-size: 16px; }
-  .stat .lbl { font-size: 12px; margin-top: 8px; max-width: none; }
-
-  /* Prevent all children from blowing out grid tracks */
-  .hero-stats > *,
-  .services-grid > *, .cases-grid > *, .comp-grid > *,
-  .clients-grid > *, .princ-grid > * { min-width: 0; }
-
-  /* Eyebrow — reduce spacing so long text fits small screens */
-  .eyebrow { letter-spacing: 0.06em; font-size: 10px; }
-
-  /* Sections */
-  .section { padding: 56px 20px; }
-  .section-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
-  .section-head h2 { font-size: 28px; overflow-wrap: break-word; }
-  .section-head .desc { font-size: 14px; padding-top: 0; }
-
-  /* Services — list style */
-  .services-grid {
-    grid-template-columns: 1fr;
-    border-left: none;
-    border-top: 1px solid var(--line);
-  }
-  .service-card {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) 18px;
-    gap: 12px;
-    align-items: start;
-    padding: 20px 0;
-    border-right: none;
-    border-top: none;
-    border-bottom: 1px solid var(--line);
-    min-height: 0;
-  }
-  .service-card .num { font-size: 11px; padding-top: 3px; }
-  .service-card .service-body { flex: none; min-width: 0; }
-  .service-card h3 { font-size: 16px; font-weight: 500; margin: 0 0 5px; letter-spacing: -0.01em; overflow-wrap: break-word; }
-  .service-card p { font-size: 13px; overflow-wrap: break-word; }
-  .service-card .more {
-    font-size: 16px; margin-top: 0; color: var(--brand);
-    display: flex; align-items: flex-start; padding-top: 3px;
-  }
-
-  /* Cases */
-  .cases-grid { grid-template-columns: 1fr; gap: 16px; }
-  .case-card { padding: 24px 20px; min-height: auto; }
-  .case-card .tag {
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    white-space: normal;
-    border-radius: var(--radius);
-    max-width: 100%;
-    word-break: break-word;
-  }
-  .case-card h3 { font-size: 20px; margin: 16px 0 4px; overflow-wrap: break-word; }
-  .case-card .sub { font-size: 13px; margin-bottom: 18px; overflow-wrap: break-word; }
-  .case-card li { font-size: 13px; padding: 10px 0; grid-template-columns: 18px minmax(0,1fr); }
-  .case-card .meta .big { font-size: 28px; }
-  .case-card .meta { font-size: 11px; }
-
-  /* Competencies */
-  .comp-grid { grid-template-columns: 1fr; }
-  .comp-item {
-    padding: 24px 0;
-    display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
-  }
-  .comp-item:nth-child(3n) { padding-right: 0; }
-  .comp-item .ico { margin-bottom: 0; flex-shrink: 0; }
-  .comp-item h4 { font-size: 15px; margin: 2px 0 4px; overflow-wrap: break-word; }
-  .comp-item p { font-size: 13px; overflow-wrap: break-word; }
-
-  /* Clients */
-  .clients-grid { grid-template-columns: 1fr 1fr; }
-  .client-cell { padding: 16px 14px; min-height: 90px; }
-  .client-cell .name { font-size: 12px; overflow-wrap: break-word; line-height: 1.4; }
-  .client-cell .ind { font-size: 10px; letter-spacing: 0.04em; margin-top: 8px; overflow-wrap: break-word; }
-
-  /* Principles */
-  .princ-grid { grid-template-columns: 1fr; gap: 0; }
-  .princ-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
-  .princ-item:last-child { border-bottom: none; }
-  .princ-item h4 { font-size: 20px; margin: 16px 0 6px; overflow-wrap: break-word; }
-  .princ-item p { font-size: 13px; overflow-wrap: break-word; }
-
-  /* CTA */
-  .cta-section { padding: 56px 20px; }
-  .cta-inner { grid-template-columns: 1fr; gap: 28px; align-items: start; }
-  .cta-inner h2 { font-size: 28px; margin-top: 12px; overflow-wrap: break-word; }
-  .cta-form { padding: 0; background: transparent; border: none; border-radius: 0; }
-  .cta-form .row { grid-template-columns: 1fr; gap: 0; margin-bottom: 0; }
-  .cta-form input, .cta-form textarea { padding: 13px 14px; margin-bottom: 10px; }
-  .cta-form textarea { height: 80px; margin-bottom: 10px; }
-  .cta-form button { margin-top: 4px; }
-
-  /* Footer */
-  .site-footer { padding: 32px 20px 24px; }
-  .footer-top { grid-template-columns: 1fr; gap: 0; padding-bottom: 0; border-bottom: none; }
-  .footer-col { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .footer-col:last-child { border-bottom: none; }
-  .footer-col h5 { font-size: 10px; margin-bottom: 10px; }
-  .footer-col p, .footer-col a, .footer-col span { font-size: 13px; overflow-wrap: break-word; }
-  .footer-bot { flex-direction: column; gap: 4px; font-size: 10px; padding-top: 16px; word-break: break-word; }
-
-  /* License card rows — values can break on narrow screens */
-  .lic-rows .v { font-size: 12px; overflow-wrap: break-word; }
-  .hero h1 { overflow-wrap: break-word; }
+  /* Mobile-first polish: comfortable reading + full-width tap targets */
+  .hero { padding: 96px 0 64px; min-height: auto; }
+  .hero h1 { letter-spacing: -0.025em; }
+  .hero-ctas { width: 100%; gap: 10px; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .section-head { margin-bottom: 44px; }
+  .gets-card { min-height: 0; }
+  .lic-card { min-height: 0; }
+  .about-stat { padding: 26px 22px; }
+  .about-stat .n { font-size: 38px; }
+  .for-list li { font-size: 16px; padding: 18px 0; }
+  .cta-contacts a { font-size: 15px; flex-wrap: wrap; }
+  .btn { padding: 15px 24px; }
+  .footer-bot { flex-direction: column; gap: 8px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
-<!-- NAV DRAWER (MOBILE) -->
+<!-- ===== NAV DRAWER ===== -->
 <div class="nav-drawer" id="navDrawer" aria-hidden="true">
   <div class="nav-drawer-backdrop" id="drawerBackdrop"></div>
-  <nav class="nav-drawer-panel">
-    <button class="nav-drawer-close" id="drawerClose" aria-label="Закрыть">✕</button>
-    <a href="#services">Услуги</a>
-    <a href="#cases">Опыт</a>
-    <a href="#clients">Клиенты</a>
-    <a href="#about">О компании</a>
-    <a href="#contact">Контакты</a>
-  </nav>
+  <div class="nav-drawer-panel">
+    <div class="nav-drawer-head">
+      <span class="logo on-dark"><span class="mark">AV</span>Audit Vector</span>
+      <button class="nav-drawer-close" id="drawerClose" aria-label="Закрыть меню">✕</button>
+    </div>
+    <nav>
+      <a href="#about">О компании <span class="mono">01</span></a>
+      <a href="#services">Услуги <span class="mono">02</span></a>
+      <a href="#method">Методология <span class="mono">03</span></a>
+      <a href="#experience">Опыт <span class="mono">04</span></a>
+      <a href="#contact">Контакты <span class="mono">05</span></a>
+    </nav>
+    <div class="nav-drawer-foot">
+      <a href="mailto:info@auditvector.kz">info@auditvector.kz</a>
+      <a href="tel:+7000">+7 (XXX) XXX-XX-XX</a>
+    </div>
+  </div>
 </div>
 
-<!-- HEADER -->
-<header class="site-header">
-  <a href="/" class="logo" aria-label="Audit Vector — на главную">
-    <div class="mark" aria-hidden="true">AV</div>
-    <span>Audit Vector</span>
-  </a>
-  <nav class="site-nav" aria-label="Основная навигация">
-    <a href="#services">Услуги</a>
-    <a href="#cases">Опыт</a>
-    <a href="#clients">Клиенты</a>
-    <a href="#about">О компании</a>
-    <a href="#contact">Контакты</a>
-  </nav>
-  <div class="header-right">
-    <span class="header-phone mono">+7 (XXX) XXX-XX-XX</span>
-    <a href="#contact" class="btn-primary header-cta">Связаться</a>
-    <button class="mobile-burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Audit Vector — на главную">
+      <span class="mark" aria-hidden="true">AV</span><span>Audit Vector</span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="#about">О компании</a>
+      <a href="#services">Услуги</a>
+      <a href="#method">Методология</a>
+      <a href="#experience">Опыт</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <div class="header-right">
+      <span class="header-phone">+7 (XXX) XXX-XX-XX</span>
+      <a href="#contact" class="btn btn-ghost header-cta">Получить консультацию</a>
+      <button class="mobile-burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-main">
-    <div class="eyebrow hero-eyebrow">Аудит · Инвентаризация · Астана</div>
-    <h1>Независимый аудит и&nbsp;инвентаризация для <em>промышленных предприятий</em></h1>
-    <p class="lead">ТОО «Audit Vector» проводит независимую инвентаризацию имущества, проверку ТМЗ и&nbsp;аудит финансовой отчётности на&nbsp;объектах с&nbsp;распределённой структурой и&nbsp;сложной инфраструктурой по&nbsp;всей территории Казахстана.</p>
-    <div class="hero-ctas">
-      <a href="#contact" class="btn-primary">Запросить КП</a>
-      <button class="btn-ghost">Скачать презентацию</button>
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob b1" data-parallax="0.04"></div>
+    <div class="blob b2" data-parallax="0.06"></div>
+    <div class="blob b3" data-parallax="0.03"></div>
+  </div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero-tags" data-reveal>
+      <span>Audit Direction</span>
+      <span>Verified Reports</span>
+      <span>Confidential Assurance</span>
+    </div>
+    <h1 data-reveal data-delay="1">Профессиональный аудит и&nbsp;финансовая <span class="serif">ясность</span> для бизнеса в&nbsp;Казахстане</h1>
+    <p class="lead" data-reveal data-delay="2">Мы помогаем компаниям подтверждать достоверность финансовой отчётности, выявлять риски в&nbsp;учёте, соблюдать требования законодательства Республики Казахстан и&nbsp;принимать решения на&nbsp;основе проверенной финансовой информации.</p>
+    <div class="hero-ctas" data-reveal data-delay="3">
+      <a href="#contact" class="btn btn-gold">Получить консультацию <span class="arr">→</span></a>
+      <a href="#services" class="btn btn-ghost on-dark">Смотреть услуги</a>
     </div>
   </div>
-  <aside class="lic-card" aria-label="Государственная лицензия">
-    <div class="lbl">Государственная лицензия</div>
-    <div class="num">№&nbsp;24032816</div>
-    <div class="lic-rows">
-      <div><div class="k">Выдана</div><div class="v">13 ноября 2024</div></div>
-      <div><div class="k">Орган</div><div class="v">КК МФ РК</div></div>
-      <div><div class="k">Регистрация</div><div class="v">09 июня 2022</div></div>
-      <div><div class="k">Членство</div><div class="v">Союз Аудиторов РК</div></div>
-    </div>
-  </aside>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span class="bar"></span>
+    Scroll
+  </div>
 </section>
 
-<!-- STATS STRIP -->
-<div class="hero-stats">
-  <div class="stat">
-    <div class="n">3<span class="unit">года</span></div>
-    <div class="lbl">Сопровождение инвентаризации KATCO без перерыва</div>
-  </div>
-  <div class="stat">
-    <div class="n">7+</div>
-    <div class="lbl">Крупных промышленных и государственных клиентов</div>
-  </div>
-  <div class="stat">
-    <div class="n">2022</div>
-    <div class="lbl">Год регистрации компании в РК</div>
-  </div>
-  <div class="stat">
-    <div class="n">100<span class="unit">%</span></div>
-    <div class="lbl">Проектов сданы в согласованные сроки</div>
+<!-- ===== CREDENTIAL MARQUEE ===== -->
+<div class="cred-strip" aria-hidden="true">
+  <div class="cred-track">
+    <span>МСА — Международные стандарты аудита</span>
+    <span>Союз аудиторов Казахстана</span>
+    <span>Гос. лицензия № 24032816</span>
+    <span>МСФО · НСФО</span>
+    <span>CPA · CIPA · ACCA · DipIFR</span>
+    <span>МСА — Международные стандарты аудита</span>
+    <span>Союз аудиторов Казахстана</span>
+    <span>Гос. лицензия № 24032816</span>
+    <span>МСФО · НСФО</span>
+    <span>CPA · CIPA · ACCA · DipIFR</span>
   </div>
 </div>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">01 / Услуги</div>
-      <h2>Что мы делаем</h2>
-    </div>
-    <p class="desc">Четыре направления, в&nbsp;которых у&nbsp;нас есть подтверждённый опыт работы с&nbsp;крупными промышленными и&nbsp;государственными заказчиками. Каждое направление поддержано штатной командой и&nbsp;собственной методикой.</p>
-  </div>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="num">— 01</div>
-      <div class="service-body">
-        <h3>Аудит финансовой отчётности</h3>
-        <p>Независимая проверка отчётности в соответствии с МСФО и НСФО. Подтверждение достоверности данных для собственников, банков и инвесторов.</p>
+<!-- ===== ADVANTAGES ===== -->
+<section class="adv">
+  <div class="wrap">
+    <div class="adv-grid">
+      <div class="adv-item" data-reveal>
+        <span class="adv-num">01</span>
+        <h3>Лицензированная компания</h3>
+        <p>Работаем на&nbsp;основании государственной лицензии и&nbsp;профессиональных стандартов аудиторской деятельности.</p>
       </div>
-      <div class="more">Подробнее →</div>
-    </div>
-    <div class="service-card">
-      <div class="num">— 02</div>
-      <div class="service-body">
-        <h3>Инвентаризация ТМЗ</h3>
-        <p>Сверка фактического наличия товарно-материальных запасов на складах и производственных площадках с данными бухгалтерского учёта.</p>
+      <div class="adv-item" data-reveal data-delay="1">
+        <span class="adv-num">02</span>
+        <h3>Независимое мнение</h3>
+        <p>Формируем объективные выводы по&nbsp;отчётности, учёту, налогам и&nbsp;финансово-хозяйственной деятельности.</p>
       </div>
-      <div class="more">Подробнее →</div>
-    </div>
-    <div class="service-card">
-      <div class="num">— 03</div>
-      <div class="service-body">
-        <h3>Аудит основных средств</h3>
-        <p>Проверка наличия, состояния и учётной стоимости основных средств — от производственного оборудования до объектов инфраструктуры.</p>
+      <div class="adv-item" data-reveal data-delay="2">
+        <span class="adv-num">03</span>
+        <h3>Конфиденциальность данных</h3>
+        <p>Соблюдаем строгий режим защиты информации, полученной в&nbsp;ходе выполнения профессиональных заданий.</p>
       </div>
-      <div class="more">Подробнее →</div>
-    </div>
-    <div class="service-card">
-      <div class="num">— 04</div>
-      <div class="service-body">
-        <h3>Аналитические отчёты</h3>
-        <p>Подготовка структурированных итоговых материалов с рекомендациями по устранению расхождений и оптимизации учётных процессов.</p>
+      <div class="adv-item" data-reveal data-delay="3">
+        <span class="adv-num">04</span>
+        <h3>Практическая польза</h3>
+        <p>Помогаем не&nbsp;только пройти проверку, но&nbsp;и&nbsp;увидеть слабые места учёта, налоговые риски и&nbsp;зоны для улучшения.</p>
       </div>
-      <div class="more">Подробнее →</div>
     </div>
   </div>
 </section>
 
-<!-- CASES -->
-<section class="section" id="cases">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">02 / Опыт</div>
-      <h2>Кейсы на&nbsp;крупных промышленных объектах</h2>
-    </div>
-    <p class="desc">Мы работаем с&nbsp;предприятиями, у&nbsp;которых высокие требования к&nbsp;независимости и&nbsp;точности проверок: совместные предприятия, объекты со&nbsp;сложной инфраструктурой, производства с&nbsp;распределёнными складами.</p>
-  </div>
-  <div class="cases-grid">
-    <article class="case-card">
-      <span class="tag">Урановая отрасль · 2022—2024</span>
-      <h3>KATCO</h3>
-      <div class="sub">Казахстанско-французское СП</div>
-      <ul>
-        <li><span>Независимая инвентаризация ТМЗ на распределённых площадках</span></li>
-        <li><span>Сверка фактического наличия со складским учётом</span></li>
-        <li><span>Выявление и анализ расхождений</span></li>
-        <li><span>Аналитические отчёты и рекомендации</span></li>
-      </ul>
-      <div class="meta"><span class="big">3</span><span>ГОДА ПОДРЯД</span></div>
-    </article>
-    <article class="case-card light">
-      <span class="tag">Судостроение</span>
-      <h3>Уральский завод «Зенит»</h3>
-      <div class="sub">АО, крупнейшее предприятие отрасли в РК</div>
-      <ul>
-        <li><span>Инвентаризация основных средств и оборудования</span></li>
-        <li><span>Проверка товарно-материальных запасов</span></li>
-        <li><span>Сверка активов с данными бухучёта</span></li>
-        <li><span>Итоговая отчётность по результатам проверки</span></li>
-      </ul>
-      <div class="meta"><span class="big">1</span><span>ИЗ КРУПНЕЙШИХ ОБЪЕКТОВ</span></div>
-    </article>
-  </div>
-</section>
-
-<!-- COMPETENCIES -->
-<section class="section comp-section">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">03 / Компетенции</div>
-      <h2>Где наш опыт работает лучше всего</h2>
-    </div>
-    <p class="desc">Накопленный опыт позволяет команде эффективно организовывать инвентаризацию там, где у&nbsp;большинства подрядчиков начинаются сложности — на&nbsp;больших объёмах, в&nbsp;распределённых структурах и&nbsp;на&nbsp;нестандартной инфраструктуре.</p>
-  </div>
-  <div class="comp-grid">
-    <div class="comp-item">
-      <div class="ico" aria-hidden="true">01</div>
-      <div><h4>Крупные объёмы ТМЗ</h4><p>Опыт инвентаризации значительного количества товарно-материальных запасов и основных средств.</p></div>
-    </div>
-    <div class="comp-item">
-      <div class="ico" aria-hidden="true">02</div>
-      <div><h4>Распределённая структура</h4><p>Работа с предприятиями, у которых склады и площадки разнесены по нескольким регионам.</p></div>
-    </div>
-    <div class="comp-item">
-      <div class="ico" aria-hidden="true">03</div>
-      <div><h4>Сложная инфраструктура</h4><p>Проекты на объектах со сложной производственной и складской инфраструктурой.</p></div>
-    </div>
-    <div class="comp-item">
-      <div class="ico" aria-hidden="true">04</div>
-      <div><h4>Нормативная база</h4><p>Соответствие требованиям законодательства РК, стандартов учёта и внутренних процедур заказчика.</p></div>
-    </div>
-    <div class="comp-item">
-      <div class="ico" aria-hidden="true">05</div>
-      <div><h4>Независимость</h4><p>Член Профессиональной аудиторской организации «Союз аудиторов Казахстана» с 2022 года.</p></div>
-    </div>
-    <div class="comp-item">
-      <div class="ico" aria-hidden="true">06</div>
-      <div><h4>Полный цикл</h4><p>От планирования инвентаризации до подготовки итогового отчёта и презентации результатов.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CLIENTS -->
-<section class="section" id="clients">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">04 / Клиенты</div>
-      <h2>Кому мы&nbsp;уже помогли</h2>
-    </div>
-    <p class="desc">Компании, по&nbsp;которым ТОО «Audit Vector» проводило аудиторскую проверку и&nbsp;сопутствующие услуги.</p>
-  </div>
-  <div class="clients-grid">
-    <div class="client-cell"><div class="name">Baker Hughes Nitrogen Plant LLC</div><div class="ind">Нефтегаз</div></div>
-    <div class="client-cell"><div class="name">НК «Kazakh Tourism»</div><div class="ind">Государственный сектор</div></div>
-    <div class="client-cell"><div class="name">АО «Уральский завод "Зенит"»</div><div class="ind">Судостроение</div></div>
-    <div class="client-cell"><div class="name">Бюро Веритас Марин Казахстан</div><div class="ind">Сертификация</div></div>
-    <div class="client-cell"><div class="name">Корпоративный Фонд «Туристік Қамқор»</div><div class="ind">Фонд</div></div>
-    <div class="client-cell"><div class="name">ТОО «МетСталь»</div><div class="ind">Металлургия</div></div>
-    <div class="client-cell"><div class="name">ТОО «Азотный завод»</div><div class="ind">Химпром</div></div>
-    <div class="client-cell"><div class="name">KATCO</div><div class="ind">Уран · СП</div></div>
-  </div>
-</section>
-
-<!-- PRINCIPLES -->
+<!-- ===== ABOUT ===== -->
 <section class="section" id="about">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">05 / Принципы</div>
-      <h2>Как мы работаем</h2>
-    </div>
-    <p class="desc">Четыре вещи, на&nbsp;которые мы&nbsp;опираемся в&nbsp;любом проекте — от&nbsp;первого выезда на&nbsp;объект до&nbsp;передачи итогового отчёта.</p>
-  </div>
-  <div class="princ-grid">
-    <div class="princ-item">
-      <div class="num">— 01</div>
-      <h4>Достоверность</h4>
-      <p>Результаты, на которые можно опереться в принятии управленческих решений.</p>
-    </div>
-    <div class="princ-item">
-      <div class="num">— 02</div>
-      <h4>Прозрачность</h4>
-      <p>Процедуры проверки выстроены так, что каждый шаг можно проследить и проверить.</p>
-    </div>
-    <div class="princ-item">
-      <div class="num">— 03</div>
-      <h4>Сроки</h4>
-      <p>Соблюдение согласованных сроков — обязательное условие, а не пожелание.</p>
-    </div>
-    <div class="princ-item">
-      <div class="num">— 04</div>
-      <h4>Понятный отчёт</h4>
-      <p>Итоговые материалы структурированы для управленцев, а не только для бухгалтерии.</p>
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:40px">
+          <div class="eyebrow" data-reveal>01 / О компании</div>
+          <h2 data-reveal data-delay="1">Аудиторская компания для бизнеса, которому важны точность, прозрачность и&nbsp;<span class="serif">ответственность</span></h2>
+        </div>
+        <div class="about-copy">
+          <p data-reveal data-delay="2"><strong>ТОО «Аудиторская компания «Audit Vector»</strong> оказывает услуги независимого аудита, бухгалтерского и&nbsp;налогового сопровождения, налогового аудита, анализа финансово-хозяйственной деятельности, восстановления учёта и&nbsp;подготовки финансовой отчётности.</p>
+          <p data-reveal data-delay="3">Мы работаем с&nbsp;компаниями разных отраслей экономики и&nbsp;помогаем приводить учёт, отчётность и&nbsp;налоговые процессы в&nbsp;соответствие с&nbsp;требованиями законодательства Республики Казахстан, Международными стандартами аудита и&nbsp;стандартами финансовой отчётности.</p>
+          <p data-reveal data-delay="3">Для нас аудит — это не&nbsp;формальная процедура, а&nbsp;инструмент, который помогает бизнесу видеть реальное состояние учёта, отчётности и&nbsp;финансовых рисков.</p>
+        </div>
+      </div>
+      <div class="about-stats" data-reveal data-delay="2">
+        <div class="about-stat">
+          <div class="n" data-count="2022" data-raw>2022</div>
+          <div class="lbl">Год первичной регистрации компании в&nbsp;РК</div>
+        </div>
+        <div class="about-stat">
+          <div class="n"><span data-count="10">0</span></div>
+          <div class="lbl">Направлений аудиторских и&nbsp;консультационных услуг</div>
+        </div>
+        <div class="about-stat">
+          <div class="n"><span data-count="100">0</span><span class="unit">%</span></div>
+          <div class="lbl">Конфиденциальность данных на&nbsp;всех этапах работы</div>
+        </div>
+        <div class="about-stat">
+          <div class="n">МСА</div>
+          <div class="lbl">Международные стандарты аудита в&nbsp;основе методологии</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section" id="contact">
-  <div class="cta-inner">
-    <div>
-      <div class="eyebrow">Сотрудничество</div>
-      <h2>Готовы обсудить ваш <em>проект</em>?</h2>
-    </div>
-    <form class="cta-form" novalidate>
-      <div class="row">
-        <input type="text" placeholder="Компания" autocomplete="organization" />
-        <input type="text" placeholder="Контактное лицо" autocomplete="name" />
-      </div>
-      <div class="row">
-        <input type="email" placeholder="Email" autocomplete="email" />
-        <input type="tel" placeholder="Телефон" autocomplete="tel" />
-      </div>
-      <textarea placeholder="Кратко опишите задачу — объект, ориентировочные сроки, объём"></textarea>
-      <button type="submit">Отправить заявку</button>
-    </form>
+<!-- ===== POSITIONING STATEMENT ===== -->
+<section class="statement">
+  <div class="wrap">
+    <div class="eyebrow on-dark" data-reveal>Позиционирование</div>
+    <h2 data-reveal data-delay="1">Не&nbsp;просто проверка. Профессиональное мнение, на&nbsp;которое можно <span class="serif">опереться</span></h2>
+    <p data-reveal data-delay="2">Audit Vector помогает бизнесу получить объективную оценку финансовой отчётности, состояния бухгалтерского и&nbsp;налогового учёта, полноты документов и&nbsp;соответствия требованиям законодательства. Мы&nbsp;изучаем специфику деятельности клиента, анализируем документы, определяем зоны риска и&nbsp;формируем выводы, которые имеют практическое значение для руководства, собственников, бухгалтерии и&nbsp;финансовой службы компании.</p>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal>02 / Услуги</div>
+      <h2 data-reveal data-delay="1">Комплексное сопровождение в&nbsp;вопросах аудита, учёта, налогов и&nbsp;<span class="serif">отчётности</span></h2>
+      <p class="lede" data-reveal data-delay="2">Десять направлений — от&nbsp;обязательного аудита финансовой отчётности до&nbsp;восстановления учёта и&nbsp;точечных консультаций. Состав услуг подбирается под задачу, отрасль и&nbsp;структуру бизнеса.</p>
+    </div>
+    <div class="svc-list">
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">01</span>
+        <h3>Аудит финансовой отчётности</h3>
+        <p>Независимая проверка с&nbsp;выражением профессионального мнения о&nbsp;достоверности отчётности и&nbsp;её соответствии применимой основе, включая МСФО и&nbsp;НСФО.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">02</span>
+        <h3>Аудит финансово-хозяйственной деятельности</h3>
+        <p>Проверка бухгалтерской отчётности, первичных документов и&nbsp;операций для оценки достоверности учёта и&nbsp;полноты отражения хозяйственных операций.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">03</span>
+        <h3>Налоговый аудит</h3>
+        <p>Проверка налогового учёта и&nbsp;отчётности: выявляем ошибки и&nbsp;налоговые риски и&nbsp;готовим рекомендации до&nbsp;возможных проверок со&nbsp;стороны контролирующих органов.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">04</span>
+        <h3>Тематический аудит</h3>
+        <p>Независимая проверка отдельных участков учёта, конкретных операций, подразделений, процессов или направлений деятельности компании.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">05</span>
+        <h3>Аудит по&nbsp;согласованным процедурам</h3>
+        <p>Аудиторские процедуры по&nbsp;заранее согласованному объёму — когда нужна проверка конкретной финансовой информации, операций или документов.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">06</span>
+        <h3>Ведение бухгалтерского и&nbsp;налогового учёта</h3>
+        <p>Сопровождение учёта, корректное отражение операций, подготовка отчётности и&nbsp;поддержка в&nbsp;соблюдении требований законодательства РК.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">07</span>
+        <h3>Анализ финансово-хозяйственной деятельности</h3>
+        <p>Оценка финансового состояния компании, структуры доходов и&nbsp;расходов, эффективности операций и&nbsp;факторов, влияющих на&nbsp;устойчивость бизнеса.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">08</span>
+        <h3>Учётная и&nbsp;налоговая политика</h3>
+        <p>Разработка и&nbsp;актуализация учётной и&nbsp;налоговой политики с&nbsp;учётом специфики деятельности, требований законодательства и&nbsp;выбранных стандартов.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">09</span>
+        <h3>Восстановление учёта и&nbsp;подготовка отчётности</h3>
+        <p>Восстановление бухгалтерского учёта, систематизация первичных документов, корректировка учётных данных и&nbsp;подготовка финансовой отчётности.</p>
+        <span class="svc-arr">→</span>
+      </a>
+      <a class="svc" href="#contact" data-reveal>
+        <span class="svc-num">10</span>
+        <h3>Консультационные услуги</h3>
+        <p>Консультации по&nbsp;аудиту, бухгалтерскому учёту, налогообложению, финансовой отчётности, обязательным платежам в&nbsp;бюджет и&nbsp;внутренним процессам.</p>
+        <span class="svc-arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METHODOLOGY ===== -->
+<section class="section tint" id="method">
+  <div class="wrap">
+    <div class="method-intro">
+      <div>
+        <div class="eyebrow" data-reveal>03 / Методология</div>
+        <h2 data-reveal data-delay="1" style="font-size:clamp(30px,3.8vw,48px);line-height:1.1;letter-spacing:-0.03em;font-weight:600;margin-top:22px;text-wrap:balance">Методология, основанная на&nbsp;стандартах и&nbsp;понимании <span class="serif">бизнеса</span> клиента</h2>
+      </div>
+      <div class="copy">
+        <p data-reveal data-delay="2">Аудиторские задания выполняются в&nbsp;соответствии с&nbsp;Международными стандартами аудита, требованиями законодательства РК, стандартами финансовой отчётности и&nbsp;внутренними методиками компании.</p>
+        <p data-reveal data-delay="3">Работа начинается с&nbsp;изучения деятельности клиента, структуры учёта, документов, отраслевых особенностей и&nbsp;целей проверки. Такой подход даёт не&nbsp;формальное заключение, а&nbsp;практическое понимание состояния учёта, отчётности и&nbsp;рисков.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <span class="s-num">01 — Этап</span>
+        <h4>Изучение задачи</h4>
+        <p>Определяем цели проверки, объём работ, специфику деятельности клиента и&nbsp;необходимые документы.</p>
+      </div>
+      <div class="step" data-reveal data-delay="1">
+        <span class="s-num">02 — Этап</span>
+        <h4>Оценка рисков</h4>
+        <p>Анализируем зоны возможных ошибок, налоговых рисков, несоответствий и&nbsp;слабых мест учёта.</p>
+      </div>
+      <div class="step" data-reveal data-delay="2">
+        <span class="s-num">03 — Этап</span>
+        <h4>Проведение процедур</h4>
+        <p>Проверяем отчётность, первичные документы, учётные данные, налоговые расчёты и&nbsp;связанные процессы.</p>
+      </div>
+      <div class="step" data-reveal data-delay="3">
+        <span class="s-num">04 — Этап</span>
+        <h4>Формирование выводов</h4>
+        <p>Готовим профессиональное мнение, рекомендации и&nbsp;результаты проверки в&nbsp;согласованном формате.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONFIDENTIALITY ===== -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="conf-grid">
+      <div class="conf-copy">
+        <div class="eyebrow on-dark" data-reveal>Конфиденциальность и&nbsp;независимость</div>
+        <h2 data-reveal data-delay="1" style="margin-top:24px">Основа доверия к&nbsp;результатам <span class="serif">аудита</span></h2>
+        <p data-reveal data-delay="2">Audit Vector придерживается строгих стандартов конфиденциальности в&nbsp;отношении информации, полученной при выполнении профессиональных обязанностей. Финансовые данные, рабочие документы и&nbsp;результаты проверки используются только в&nbsp;рамках согласованного задания.</p>
+        <p data-reveal data-delay="3">Компания и&nbsp;её сотрудники сохраняют независимость профессионального мнения по&nbsp;отношению к&nbsp;клиентам. Это позволяет формировать объективные выводы, избегать конфликта интересов и&nbsp;обеспечивать доверие к&nbsp;результатам аудита.</p>
+      </div>
+      <div class="conf-visual" data-reveal data-delay="2" aria-hidden="true">
+        <div class="seal">
+          <span><b class="gold">100%</b>Confidential<br>Assurance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LICENSE & STATUS ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal>Лицензия и&nbsp;статус</div>
+      <h2 data-reveal data-delay="1">Лицензированная аудиторская <span class="serif">компания</span></h2>
+      <p class="lede" data-reveal data-delay="2">ТОО «Аудиторская компания «Audit Vector» осуществляет деятельность на&nbsp;основании государственной лицензии, выданной Комитетом контроля Министерства финансов Республики Казахстан, и&nbsp;является членом профессиональной аудиторской организации.</p>
+    </div>
+    <div class="lic-grid">
+      <div class="lic-card" data-reveal>
+        <span class="lbl">Государственная лицензия</span>
+        <div class="val"><span class="big">№ 24032816</span><span class="sub">от 13 ноября 2024 года · КК МФ РК</span></div>
+      </div>
+      <div class="lic-card" data-reveal data-delay="1">
+        <span class="lbl">Первичная регистрация</span>
+        <div class="val">09 июня 2022 года<span class="sub">Дата регистрации компании в&nbsp;РК</span></div>
+      </div>
+      <div class="lic-card" data-reveal data-delay="2">
+        <span class="lbl">Профессиональная организация</span>
+        <div class="val">Союз аудиторов Казахстана<span class="sub">Свидетельство № 0158 от 01.07.2022</span></div>
+      </div>
+      <div class="lic-card" data-reveal data-delay="3">
+        <span class="lbl">Стандарты работы</span>
+        <div class="val">МСА · МСФО · НСФО<span class="sub">Требования законодательства РК</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="section tint">
+  <div class="wrap">
+    <div class="team-grid">
+      <div class="team-copy">
+        <div class="eyebrow" data-reveal>04 / Команда</div>
+        <h2 data-reveal data-delay="1" style="font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em;font-weight:600;margin:22px 0 28px;text-wrap:balance">Специалисты по&nbsp;аудиту, учёту, налогам и&nbsp;международным <span class="serif">стандартам</span></h2>
+        <p data-reveal data-delay="2" style="font-size:17px;color:var(--ink-3);line-height:1.65;margin-bottom:18px">Команда Audit Vector объединяет специалистов по&nbsp;аудиту, бухгалтерскому и&nbsp;налоговому учёту, финансовой отчётности и&nbsp;налоговому консультированию. Практический опыт сотрудников позволяет сопровождать проекты различной сложности.</p>
+        <div class="creds" data-reveal data-delay="3">
+          <span class="badge">CPA</span>
+          <span class="badge">CIPA</span>
+          <span class="badge">ACCA</span>
+          <span class="badge">DipIFR</span>
+        </div>
+      </div>
+      <div class="team-card" data-reveal data-delay="2">
+        <p class="q">«В&nbsp;Audit Vector работают специалисты с&nbsp;многолетним опытом в&nbsp;аудите, бухгалтерском сопровождении, налоговом учёте и&nbsp;международных стандартах финансовой отчётности».</p>
+        <div class="who">Команда Audit Vector</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE / CLIENTS ===== -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-reveal>05 / Опыт и&nbsp;клиенты</div>
+      <h2 data-reveal data-delay="1">Опыт работы с&nbsp;организациями разных <span class="serif">отраслей</span></h2>
+      <p class="lede" data-reveal data-delay="2">Audit Vector имеет опыт проведения аудиторских проверок и&nbsp;оказания профессиональных услуг для организаций промышленного, туристического, производственного и&nbsp;сервисного секторов.</p>
+    </div>
+    <div class="clients-grid">
+      <div class="client-cell" data-reveal><div class="name">АО «НК «Kazakh Tourism»</div><div class="ind">Государственный сектор</div></div>
+      <div class="client-cell" data-reveal><div class="name">КФ «Туристік Қамқор»</div><div class="ind">Корпоративный фонд</div></div>
+      <div class="client-cell" data-reveal><div class="name">ТОО «Бейкер Хьюз Азотный Завод»</div><div class="ind">Нефтегаз</div></div>
+      <div class="client-cell" data-reveal><div class="name">АО «Уральский завод «Зенит»</div><div class="ind">Судостроение</div></div>
+      <div class="client-cell" data-reveal><div class="name">ТОО «Бюро Веритас Марин Казахстан»</div><div class="ind">Сертификация</div></div>
+      <div class="client-cell" data-reveal><div class="name">ТОО «МетСталь»</div><div class="ind">Металлургия</div></div>
+      <div class="client-cell" data-reveal><div class="name">ТОО «Азотный завод»</div><div class="ind">Химпром</div></div>
+      <div class="client-cell" data-reveal><div class="name">ТОО «KAZAKHMYS ENERGY»</div><div class="ind">Энергетика</div></div>
+    </div>
+    <p class="exp-note" data-reveal>Опыт Audit Vector включает работу с&nbsp;организациями из&nbsp;различных отраслей экономики: промышленность, туризм, производство, сервисные компании и&nbsp;корпоративный сектор.</p>
+  </div>
+</section>
+
+<!-- ===== FOR WHOM ===== -->
+<section class="section tint">
+  <div class="wrap">
+    <div class="for-grid">
+      <div>
+        <div class="eyebrow" data-reveal>Для кого</div>
+        <h2 data-reveal data-delay="1" style="font-size:clamp(28px,3.6vw,46px);line-height:1.1;letter-spacing:-0.03em;font-weight:600;margin-top:22px;text-wrap:balance">Кому подходят услуги <span class="serif">Audit Vector</span></h2>
+        <p data-reveal data-delay="2" style="font-size:17px;color:var(--ink-3);line-height:1.65;margin-top:24px;max-width:46ch">Мы&nbsp;работаем с&nbsp;компаниями, которым важно подтвердить достоверность отчётности, проверить состояние учёта, подготовиться к&nbsp;обязательному аудиту, снизить налоговые риски или восстановить порядок в&nbsp;документах.</p>
+      </div>
+      <ul class="for-list" data-reveal data-delay="2">
+        <li><span class="dot"></span>Собственникам бизнеса</li>
+        <li><span class="dot"></span>Руководителям компаний</li>
+        <li><span class="dot"></span>Финансовым директорам</li>
+        <li><span class="dot"></span>Главным бухгалтерам</li>
+        <li><span class="dot"></span>Юридическим службам</li>
+        <li><span class="dot"></span>Тендерным специалистам</li>
+        <li><span class="dot"></span>При обязательном аудите</li>
+        <li><span class="dot"></span>Для независимого взгляда на&nbsp;учёт</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT CLIENT GETS ===== -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow on-dark" data-reveal>Результат</div>
+      <h2 data-reveal data-delay="1">Ясная картина учёта, отчётности и&nbsp;<span class="serif">рисков</span></h2>
+      <p class="lede" data-reveal data-delay="2">После аудита или консультационного проекта клиент получает не&nbsp;только формальный результат, но&nbsp;и&nbsp;практическое понимание состояния финансовой отчётности, учёта, налоговых обязательств и&nbsp;внутренних процессов.</p>
+    </div>
+    <div class="gets-grid">
+      <div class="gets-card" data-reveal>
+        <div class="ico" aria-hidden="true">✓</div>
+        <h4>Профессиональное мнение</h4>
+        <p>Объективная оценка отчётности, учёта или конкретного участка проверки.</p>
+      </div>
+      <div class="gets-card" data-reveal data-delay="1">
+        <div class="ico" aria-hidden="true">!</div>
+        <h4>Понимание рисков</h4>
+        <p>Выявление ошибок, несоответствий, налоговых и&nbsp;учётных рисков.</p>
+      </div>
+      <div class="gets-card" data-reveal data-delay="2">
+        <div class="ico" aria-hidden="true">→</div>
+        <h4>Рекомендации</h4>
+        <p>Практические предложения по&nbsp;устранению проблем и&nbsp;улучшению процессов.</p>
+      </div>
+      <div class="gets-card" data-reveal data-delay="3">
+        <div class="ico" aria-hidden="true">▢</div>
+        <h4>Документированный результат</h4>
+        <p>Итоговые материалы в&nbsp;согласованном формате для внутреннего или внешнего использования.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div>
+        <div class="eyebrow on-dark" data-reveal>Сотрудничество</div>
+        <h2 data-reveal data-delay="1" style="margin-top:24px">Нужен аудит, проверка учёта или профессиональная <span class="serif">консультация</span>?</h2>
+        <p class="lede" data-reveal data-delay="2">Оставьте заявку, и&nbsp;команда Audit Vector свяжется с&nbsp;вами для уточнения задачи, объёма работ и&nbsp;подходящего формата сотрудничества.</p>
+        <div class="cta-contacts" data-reveal data-delay="3">
+          <a href="mailto:info@auditvector.kz"><span class="mono">EMAIL</span> info@auditvector.kz</a>
+          <a href="tel:+7000"><span class="mono">ТЕЛ</span> +7 (XXX) XXX-XX-XX</a>
+          <a href="#"><span class="mono">АДРЕС</span> г. Астана, ЖК Тельман, ул. Аккемер 12/3</a>
+        </div>
+      </div>
+      <form class="cta-form" id="ctaForm" novalidate data-reveal data-delay="2">
+        <div class="field row">
+          <div><label>Имя</label><input type="text" placeholder="Контактное лицо" autocomplete="name" /></div>
+          <div><label>Компания</label><input type="text" placeholder="Название компании" autocomplete="organization" /></div>
+        </div>
+        <div class="field row">
+          <div><label>Телефон</label><input type="tel" placeholder="+7 ___ ___ __ __" autocomplete="tel" /></div>
+          <div><label>Email</label><input type="email" placeholder="you@company.kz" autocomplete="email" /></div>
+        </div>
+        <div class="field">
+          <label>Какая услуга вас интересует?</label>
+          <select>
+            <option>Аудит финансовой отчётности</option>
+            <option>Аудит финансово-хозяйственной деятельности</option>
+            <option>Налоговый аудит</option>
+            <option>Тематический аудит</option>
+            <option>Аудит по согласованным процедурам</option>
+            <option>Ведение бухгалтерского и налогового учёта</option>
+            <option>Анализ финансово-хозяйственной деятельности</option>
+            <option>Учётная и налоговая политика</option>
+            <option>Восстановление учёта и подготовка отчётности</option>
+            <option>Консультационные услуги</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Сообщение</label>
+          <textarea placeholder="Кратко опишите задачу"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold">Отправить заявку <span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
 <footer class="site-footer">
-  <div class="footer-top">
-    <div class="footer-col">
-      <a href="/" class="logo"><div class="mark" aria-hidden="true">AV</div><span>Audit Vector</span></a>
-      <p class="tagline">ТОО «Audit Vector» — независимый аудит, инвентаризация и&nbsp;сопутствующие услуги для&nbsp;промышленных и&nbsp;государственных заказчиков.</p>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-col">
+        <a href="#top" class="logo on-dark"><span class="mark" aria-hidden="true">AV</span><span>Audit Vector</span></a>
+        <p class="tagline">ТОО «Аудиторская компания «Audit Vector» — независимый аудит, бухгалтерское и&nbsp;налоговое сопровождение, восстановление учёта и&nbsp;профессиональные консультации в&nbsp;Казахстане.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Навигация</h5>
+        <a href="#about">О компании</a>
+        <a href="#services">Услуги</a>
+        <a href="#method">Методология</a>
+        <a href="#experience">Опыт</a>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <a href="tel:+7000">+7 (XXX) XXX-XX-XX</a>
+        <a href="mailto:info@auditvector.kz">info@auditvector.kz</a>
+        <span>г. Астана, ЖК Тельман</span>
+        <span>ул. Аккемер 12/3</span>
+      </div>
+      <div class="footer-col">
+        <h5>Документы</h5>
+        <span>Лицензия № 24032816</span>
+        <span>Свидетельство СА РК № 0158</span>
+        <span>МСА · МСФО · НСФО</span>
+      </div>
     </div>
-    <div class="footer-col">
-      <h5>Адрес</h5>
-      <p>г. Астана</p><p>ЖК Тельман</p><p>ул. Аккемер 12/3</p>
+    <div class="footer-bot">
+      <span>© 2022—2026 ТОО «Audit Vector»</span>
+      <span>Астана · Республика Казахстан · RU · KZ · EN</span>
     </div>
-    <div class="footer-col">
-      <h5>Контакты</h5>
-      <a href="tel:+7000">+7 (XXX) XXX-XX-XX</a>
-      <a href="mailto:info@auditvector.kz">info@auditvector.kz</a>
-    </div>
-    <div class="footer-col">
-      <h5>Документы</h5>
-      <span>Лицензия № 24032816</span>
-      <span>Свидетельство СА РК №0158</span>
-    </div>
-  </div>
-  <div class="footer-bot">
-    <span>© 2022—2026 ТОО «Audit Vector»</span>
-    <span>Астана · Республика Казахстан</span>
   </div>
 </footer>
 
 <script>
-  const drawer = document.getElementById('navDrawer');
-  const burger = document.getElementById('burgerBtn');
-  const close  = document.getElementById('drawerClose');
-  const backdrop = document.getElementById('drawerBackdrop');
+(function(){
+  /* ---- Mobile drawer ---- */
+  var drawer = document.getElementById('navDrawer');
+  var burger = document.getElementById('burgerBtn');
+  var closeB = document.getElementById('drawerClose');
+  var backdrop = document.getElementById('drawerBackdrop');
+  function open(){ drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function close(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  burger.addEventListener('click', open);
+  closeB.addEventListener('click', close);
+  backdrop.addEventListener('click', close);
+  drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
 
-  function openDrawer() {
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    burger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  /* ---- Header scroll state ---- */
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* ---- Reveal on scroll ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+
+  /* ---- Count-up ---- */
+  var counted = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, target = parseInt(el.getAttribute('data-count'),10), raw = el.hasAttribute('data-raw');
+      var start = null, dur = 1400;
+      function tick(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts-start)/dur, 1), ease = 1-Math.pow(1-p,3);
+        var v = Math.round(ease*target);
+        el.textContent = raw ? String(v) : v.toLocaleString('ru-RU');
+        if(p<1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counted.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(function(el){ counted.observe(el); });
+
+  /* ---- Hero spotlight + parallax ---- */
+  var hero = document.querySelector('.hero'), spot = document.getElementById('heroSpot');
+  var blobs = document.querySelectorAll('[data-parallax]');
+  if(hero && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    hero.addEventListener('pointermove', function(ev){
+      var r = hero.getBoundingClientRect();
+      var x = (ev.clientX-r.left)/r.width*100, y=(ev.clientY-r.top)/r.height*100;
+      spot.style.setProperty('--mx', x+'%'); spot.style.setProperty('--my', y+'%');
+    });
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      blobs.forEach(function(b){ var s=parseFloat(b.getAttribute('data-parallax')); b.style.transform='translateY('+(y*s)+'px)'; });
+    }, { passive:true });
   }
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    burger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
 
-  burger.addEventListener('click', openDrawer);
-  close.addEventListener('click', closeDrawer);
-  backdrop.addEventListener('click', closeDrawer);
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
-
-  document.querySelector('.cta-form').addEventListener('submit', function(e) {
+  /* ---- Form submit ---- */
+  var form = document.getElementById('ctaForm');
+  form.addEventListener('submit', function(e){
     e.preventDefault();
-    const btn = this.querySelector('button[type="submit"]');
-    btn.textContent = 'Заявка отправлена ✓';
-    btn.disabled = true;
-    btn.style.opacity = '0.7';
+    var btn = form.querySelector('button[type="submit"]');
+    btn.innerHTML = 'Заявка отправлена ✓';
+    btn.disabled = true; btn.style.opacity = '0.75';
   });
+})();
 </script>
 
 </body>
